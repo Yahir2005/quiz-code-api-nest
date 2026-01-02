@@ -18,7 +18,7 @@ export class EstudiantesService {
   }
 
   findAll() {
-    return `This action returns all estudiantes`;
+    return this.estudianteRepository.find(); // Devuelve todos los estudiantes    
   }
 
   findOne(id: number) {
