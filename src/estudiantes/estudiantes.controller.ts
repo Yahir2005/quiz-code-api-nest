@@ -9,7 +9,7 @@ export class EstudiantesController {
 
   @Post()
   create(@Body() createEstudianteDto: CreateEstudianteDto) {
-    return this.estudiantesService.create(createEstudianteDto);
+    return  this.estudiantesService.create(createEstudianteDto);
   }
 
   @Get()

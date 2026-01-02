@@ -1,11 +1,20 @@
 import { Injectable } from '@nestjs/common';
+import { InjectRepository } from '@nestjs/typeorm';
+import { Estudiante } from './entities/estudiante.entity';
+import { Repository } from 'typeorm';
 import { CreateEstudianteDto } from './dto/create-estudiante.dto';
 import { UpdateEstudianteDto } from './dto/update-estudiante.dto';
 
 @Injectable()
 export class EstudiantesService {
+
+  constructor(@InjectRepository(Estudiante) private estudianteRepository: Repository<Estudiante>){ 
+
+  }
+ 
   create(createEstudianteDto: CreateEstudianteDto) {
-    return 'This action adds a new estudiante';
+    const estudiante = this.estudianteRepository.create(createEstudianteDto); // Crea una nueva instancia de Estudiante
+    return this.estudianteRepository.save(estudiante); // Guarda la instancia en la base de datos
   }
 
   findAll() {
@@ -22,5 +31,5 @@ export class EstudiantesService {
 
   remove(id: number) {
     return `This action removes a #${id} estudiante`;
-  }
+  } 
 }
