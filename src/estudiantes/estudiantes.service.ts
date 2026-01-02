@@ -4,6 +4,7 @@ import { Estudiante } from './entities/estudiante.entity';
 import { Repository } from 'typeorm';
 import { CreateEstudianteDto } from './dto/create-estudiante.dto';
 import { UpdateEstudianteDto } from './dto/update-estudiante.dto';
+import { retry } from 'rxjs';
 
 @Injectable()
 export class EstudiantesService {
@@ -22,7 +23,9 @@ export class EstudiantesService {
   }
 
   findOne(id: number) {
-    return `This action returns a #${id} estudiante`;
+    return this.estudianteRepository.findOne({ // Busca un estudiante por su ID
+      where: { EstudianteId: id }
+    });
   }
 
   update(id: number, updateEstudianteDto: UpdateEstudianteDto) {

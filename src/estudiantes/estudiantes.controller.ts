@@ -18,12 +18,14 @@ export class EstudiantesController {
   }
 
   @Get(':id')
-  findOne(@Param('id') id: string) {
+  findOne(@Param('id') id: number) {
+    console.log(typeof id);
+    console.log(id);
     return this.estudiantesService.findOne(+id);
   }
 
   @Patch(':id')
-  update(@Param('id') id: string, @Body() updateEstudianteDto: UpdateEstudianteDto) {
+  update(@Param('id') id: number, @Body() updateEstudianteDto: UpdateEstudianteDto) {
     return this.estudiantesService.update(+id, updateEstudianteDto);
   }
 
